@@ -1,4 +1,4 @@
-1. To navigate to the desired directory
+To navigate to the desired directory
 
 ´´´cd /pickett_sphinx/teaching/EPP622_2024/analysis/smenezes/´´´
 
