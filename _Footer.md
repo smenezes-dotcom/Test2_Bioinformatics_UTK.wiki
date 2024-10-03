@@ -1,8 +1,7 @@
 To navigate to the desired directory
-
-´´´
+```
 cd /pickett_sphinx/teaching/EPP622_2024/analysis/smenezes/
-´´´
+```
 
 
 To Create a new directory called test2
