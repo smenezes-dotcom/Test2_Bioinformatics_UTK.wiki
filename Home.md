@@ -1,5 +1,2 @@
-'''
+´´´to command´´´
 
-for file in]]
-
-'''
