@@ -173,4 +173,32 @@ and the reference genome:
 ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz
 ```
 
+To prepare the reference for GATK:
+```
+/pickett_shared/software/gatk-4.2.6.1/gatk CreateSequenceDictionary -R solenopsis_invicta_genome.fa.gz
+samtools faidx solenopsis_invicta_genome.fa.gz
+```
+
+Now, that we have all the files required, the following command was used for run GATK:
+```
+
+sh <gatk.sh>
+
+YOUR_READ_SET=SRR6922141 SRR6922185 SRR6922187 SRR6922236
+
+for file in SRR6922141 SRR6922185 SRR6922187 SRR6922236
+do
+
+
+	/pickett_shared/software/gatk-4.2.6.1/gatk \
+	--java-options "-Xmx4G" \
+	HaplotypeCaller \
+	-R solenopsis_invicta_genome.fa.gz \
+	-I ${file}_sorted.RG.bam \
+	-O ${file}.g.vcf \
+	-ERC GVCF
+done
+```
+
+
 
