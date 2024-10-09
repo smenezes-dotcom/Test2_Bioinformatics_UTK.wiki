@@ -26,10 +26,12 @@ cd 1_fastqc
 Create a link to the 1_fastqc subdirectory
 ```
 ln -s /pickett_sphinx/teaching/EPP622_2024/analysis/test2/smenezes/1_fastqc
+
 ```
-ln -s /pickett_sphinx/teaching/EPP622_2024/analyses/smenezes/test2
 mkdir 1_fastqc
-ln -s /pickett_sphinx/teaching/EPP622_2024/analyses/                   smenezes/test2/1_fastqc
+cd 1_fastqc
+
+```
 
 For trimming:
 
@@ -40,7 +42,7 @@ cd 2_skewer
 
 ```
 
-Then, for trimming and evaluate the % of the retained reads was used Skewer
+Then, to trim all the files and evaluate the % of the retained reads was used Skewer, with the following command for a loop:
 
 ```
 for f in *fastq
@@ -53,5 +55,14 @@ for f in *fastq
 > SRR6922-x AGATCGGAAGAGCGGTTCAGCAGGAATGCCGAGACCGATCTCGTATGCCGTCTTCTGCTTG \
 > SRR6922$f -o $BASE
 > done
+
+```
+
+After trimmed, the quality of the files "-trimmed.fastq" were evaluated using fastqc:
+
+```
+spack load fastqc
+
+fastqc SRR6922141_1-trimmed.fastq
 
 ```
