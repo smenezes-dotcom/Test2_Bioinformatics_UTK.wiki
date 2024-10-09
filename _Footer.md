@@ -148,3 +148,29 @@ The information that was obtained for each sorted.bam.stats file is the followin
 0 + 0 with mate mapped to a different chr
 0 + 0 with mate mapped to a different chr (mapQ>=5)
 
+The next step was running GATK to analyse the .BAM files:
+
+Create a directory
+```
+mkdir 4_GATK
+cd 4_GATK
+```
+Then, I copied all the files we need to analyse in GATK:
+```
+
+ln -s /pickett_sphinx/teaching/EPP622_2024/analysis/test2/smenezes/3_bwa/SRR6922141_sorted.RG.bam
+ln -s /pickett_sphinx/teaching/EPP622_2024/analysis/test2/smenezes/3_bwa/SRR6922185_sorted.RG.bam
+ln -s /pickett_sphinx/teaching/EPP622_2024/analysis/test2/smenezes/3_bwa/SRR6922187_sorted.RG.bam
+ln -s /pickett_sphinx/teaching/EPP622_2024/analysis/test2/smenezes/3_bwa/SRR6922236_sorted.RG.bam
+ln -s /pickett_sphinx/teaching/EPP622_2024/analysis/test2/smenezes/3_bwa/SRR6922141_sorted.RG.bam.bai
+ln -s /pickett_sphinx/teaching/EPP622_2024/analysis/test2/smenezes/3_bwa/SRR6922185_sorted.RG.bam.bai
+ln -s /pickett_sphinx/teaching/EPP622_2024/analysis/test2/smenezes/3_bwa/SRR6922187_sorted.RG.bam.bai
+ln -s /pickett_sphinx/teaching/EPP622_2024/analysis/test2/smenezes/3_bwa/SRR6922236_sorted.RG.bam.bai
+```
+and the reference genome:
+```
+
+ln -s /pickett_sphinx/teaching/EPP622_2024/raw_data/genome/solenopsis_invicta_genome.fa.gz
+```
+
+
