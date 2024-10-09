@@ -179,7 +179,7 @@ To prepare the reference for GATK:
 samtools faidx solenopsis_invicta_genome.fa.gz
 ```
 
-Now, that we have all the files required, the following command was used for run GATK:
+Now that we have all the files required, the following command was used for run GATK:
 ```
 
 sh <gatk.sh>
@@ -199,6 +199,8 @@ do
 	-ERC GVCF
 done
 ```
+With these .vcf files we can see the # of SNPs and # of indels (question 5 of this test) by using the following command:
+
 
 
 
