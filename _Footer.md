@@ -4,7 +4,7 @@ To navigate to the desired directory, after I logged to my sphinx, I used this c
 ```
 
 
-To Create my directory 
+To create my directory 
 ```
 mkdir smenezes
 cd smenezes
@@ -62,4 +62,16 @@ After trimmed, the quality of the files "-trimmed.fastq" were evaluated using fa
 ```
 spack load fastqc
 fastqc SRR6922141_1-trimmed.fastq
+```
+
+The next step is the alignment of the cleaned reads to the Solenopsis invicta reference genome using the software BWA:
+
+For this, was created a new dierctory:
+```
+mkdir 3_bwa
+cd 3_bwa
+```
+To index the reference genome:
+```
+/pickett_sphinx/teaching/EPP622_2024/raw_data/genome
 ```
