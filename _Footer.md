@@ -89,3 +89,9 @@ For example, for the file SRR6922141:
 cd ../
 ln -s ../2_skewer/SRR6922141-trimmed.fastq .
 ```
+
+To BWA analysis:
+```
+spack load bwa
+bwa index solenopsis_invicta_genome.fa.gz
+```
