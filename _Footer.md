@@ -110,3 +110,11 @@ ${file}_1-trimmed.fastq \
 | samtools sort -@ 3 -m 4G -o ${file}_sorted.bam
 done
 ```
+
+To evaluate the statistical information of the .BAM files, we perform the following codes:
+```
+samtools flagstat SRR6922441_sorted.bam > SRR6922441_sorted.bam.stats
+samtools flagstat SRR6922185_sorted.bam > SRR6922185_sorted.bam.stats
+samtools flagstat SRR6922187_sorted.bam > SRR6922187_sorted.bam.stats
+samtools flagstat SRR6922236_sorted.bam > SRR6922236_sorted.bam.stats
+```
