@@ -71,7 +71,8 @@ For this, was created a new dierctory:
 mkdir 3_bwa
 cd 3_bwa
 ```
-To index the reference genome:
+
+To download the reference genome:
 ```
 /pickett_sphinx/teaching/EPP622_2024/raw_data/genome
 ```
