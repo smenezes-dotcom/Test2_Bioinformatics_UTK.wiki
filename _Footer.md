@@ -17,7 +17,7 @@ ln -s /pickett_sphinx/teaching/EPP622_2024/analysis/test2/smenezes/
 
 The first goal of this analysis is evaluate the quality control of the raw sequencing data, by trimming low-quality bases or adapter sequences from the reads. For this, were performed the following steps:
 
-I create a subdirectory called 1_fastqc
+Create a subdirectory called 1_fastqc
 ```
 mkdir 1_fastqc
 cd 1_fastqc
