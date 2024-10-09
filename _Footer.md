@@ -28,10 +28,6 @@ Create a link to the 1_fastqc subdirectory
 ```
 ln -s /pickett_sphinx/teaching/EPP622_2024/analysis/test2/smenezes/1_fastqc
 ```
-```
-mkdir 1_fastqc
-cd 1_fastqc
-```
 
 For trimming:
 
