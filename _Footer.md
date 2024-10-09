@@ -46,15 +46,16 @@ Then, to trim all the files and evaluate the % of the retained reads was used Sk
 
 ```
 for f in *fastq
-do
-BASE=$( basename $f | sed 's/.fastq//g')
-echo $BASE
 
-/sphinx_local/software/skewer/skewer \
-SRR6922-t 2 -l 95 -Q 30 \
-SRR6922-x AGATCGGAAGAGCGGTTCAGCAGGAATGCCGAGACCGATCTCGTATGCCGTCTTCTGCTTG \
-SRR6922$f -o $BASE
-done
+> do
+> BASE=$( basename $f | sed 's/.fastq//g')
+> echo $BASE
+>
+> /sphinx_local/software/skewer/skewer \
+> SRR6922-t 2 -l 95 -Q 30 \
+> SRR6922-x AGATCGGAAGAGCGGTTCAGCAGGAATGCCGAGACCGATCTCGTATGCCGTCTTCTGCTTG \
+> SRR6922$f -o $BASE
+> done
 
 ```
 
@@ -62,7 +63,6 @@ After trimmed, the quality of the files "-trimmed.fastq" were evaluated using fa
 
 ```
 spack load fastqc
-
 fastqc SRR6922141_1-trimmed.fastq
 
 ```
