@@ -238,6 +238,13 @@ mkdir 5_GATK_combined
 cd 5_GATK_combined
 ```
 
+Then I copied the required files to combine:
+```
 
+ln -s $(readlink -e ../4_gatk/solenopsis_invicta_genome.*) .
+
+# create symlinks to the GVCFs
+ln -s /pickett_sphinx/teaching/EPP622_2024/test2/analysis/smenezes/5_GATK_combined/*.g.vcf .
+```
 
 
