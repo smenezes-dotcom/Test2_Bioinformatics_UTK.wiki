@@ -20,10 +20,38 @@ The first goal of this analysis is evaluate the quality control of the raw seque
 I create a subdirectory called 1_fastqc
 ```
 mkdir 1_fastqc
+cd 1_fastqc
 ```
 
 Create a link to the 1_fastqc subdirectory
 ```
 ln -s /pickett_sphinx/teaching/EPP622_2024/analysis/test2/smenezes/1_fastqc
 ```
-All the files were named with .fastqc
+ln -s /pickett_sphinx/teaching/EPP622_2024/analyses/smenezes/test2
+mkdir 1_fastqc
+ln -s /pickett_sphinx/teaching/EPP622_2024/analyses/                   smenezes/test2/1_fastqc
+
+For trimming:
+
+First, was created a new directory:
+```
+mkdir 2_skewer
+cd 2_skewer
+
+```
+
+Then, for trimming and evaluate the % of the retained reads was used Skewer
+
+```
+for f in *fastq
+> do
+> BASE=$( basename $f | sed 's/.fastq//g')
+> echo $BASE
+>
+> /sphinx_local/software/skewer/skewer \
+> SRR6922-t 2 -l 95 -Q 30 \
+> SRR6922-x AGATCGGAAGAGCGGTTCAGCAGGAATGCCGAGACCGATCTCGTATGCCGTCTTCTGCTTG \
+> SRR6922$f -o $BASE
+> done
+
+```
