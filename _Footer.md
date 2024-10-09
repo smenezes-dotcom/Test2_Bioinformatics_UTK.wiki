@@ -199,7 +199,21 @@ do
 	-ERC GVCF
 done
 ```
-With these .vcf files we can see the # of SNPs and # of indels (question 5 of this test) by using the following command:
+With these .vcf files we can see the # of SNPs and # of indels by using the following command:
+
+In order to see the .vcf files we need to use bcftools, that we load using spack:
+```
+spack load bcftools
+bcftools stats SRR6922141.vcf > SRR6922141.vcf.stats.txt
+```
+
+I did this for each file and I used the results in .stats.txt files to find the total number of SNPs and Indels (question 5) using nano:
+```
+
+nano SRR6922141.vcf.stats.txt
+```
+
+
 
 
 
