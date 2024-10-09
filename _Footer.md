@@ -113,8 +113,38 @@ done
 
 To evaluate the statistical information of the .BAM files, we perform the following codes:
 ```
+
 samtools flagstat SRR6922441_sorted.bam > SRR6922441_sorted.bam.stats
 samtools flagstat SRR6922185_sorted.bam > SRR6922185_sorted.bam.stats
 samtools flagstat SRR6922187_sorted.bam > SRR6922187_sorted.bam.stats
 samtools flagstat SRR6922236_sorted.bam > SRR6922236_sorted.bam.stats
 ```
+
+Then, the following command uas used to see the information from these .BAM stats files:
+```
+
+cat SRR6922141_sorted.bam.stats
+cat SRR6922185_sorted.bam.stats
+cat SRR6922187_sorted.bam.stats
+cat SRR6922236_sorted.bam.stats
+```
+
+The information that was obtained for each sorted.bam.stats file is the following (described also in the question 4 of the Test):
+
+1071469 + 0 in total (QC-passed reads + QC-failed reads)
+1068311 + 0 primary
+0 + 0 secondary
+3158 + 0 supplementary
+0 + 0 duplicates
+0 + 0 primary duplicates
+1051908 + 0 mapped (98.17% : N/A)
+1048750 + 0 primary mapped (98.17% : N/A)
+0 + 0 paired in sequencing
+0 + 0 read1
+0 + 0 read2
+0 + 0 properly paired (N/A : N/A)
+0 + 0 with itself and mate mapped
+0 + 0 singletons (N/A : N/A)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
+
