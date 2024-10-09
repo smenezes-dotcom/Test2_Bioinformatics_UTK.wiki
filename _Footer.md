@@ -247,4 +247,91 @@ ln -s $(readlink -e ../4_gatk/solenopsis_invicta_genome.*) .
 ln -s /pickett_sphinx/teaching/EPP622_2024/test2/analysis/smenezes/5_GATK_combined/*.g.vcf .
 ```
 
+Now we can combine the files using the following commands:
+```
 
+echo '/pickett_shared/software/gatk-4.2.6.1/gatk CombineGVCFs -R solenopsis_invicta_genome.fa.gz \'
+
+for f in *.g.vcf; do
+	echo "--variant $f \\"
+done
+
+echo "-O solenopsis_combined.g.vcf"
+```
+Now we can calculate the genotypes from the combined GVCF file using GATK GenotypeGVCFs files
+```
+
+/pickett_shared/software/gatk-4.2.6.1/gatk \
+	GenotypeGVCFs \
+	-R solenopsis_invicta_genome.fa.gz  \
+	-V solenopsis_combined.g.vcf \
+	-O solenopsis_combined.vcf
+```
+
+Then, we can use bcftools to see how many SNPs we got:
+```
+
+spack load bcftools
+
+bcftools stats solenopsis_combined.vcf > solenopsis_combined.vcf.stats.txt
+
+less solenopsis_combined.vcf.stats.txt
+```
+
+Now we can use GATK VariantFiltration to filter SNPs.
+
+Create a new directory:
+```
+
+mkdir 6_filter
+cd 6_filter
+```
+Copy the files that I need from the 5_GATK_combined:
+```
+ln -s $(readlink -e ../5_GATK_combined/solenopsis_invicta_genome*) .
+ln -s $(readlink -e ../5_GATK_combined/solenopsis_combined.vcf*) .
+```
+Then, we need to filter with a very basic set of parameters in which the sites are over 20.0 quality, and have more than 5x depth. We'll compare the results to another set of filters later.
+```
+
+/pickett_shared/software/gatk-4.2.6.1/gatk \
+	VariantFiltration \
+	-R solenopsis_invicta_genome.fa.gz  \
+	-V solenopsis_combined.vcf \
+	-O solenopsis_combined.Basicfilters.vcf \
+	--filter-name "basic_filter" --filter-expression "QUAL > 20.0 && DP > 5"
+```
+
+Then, we will filter our data with the recommended SNP parameters:
+```
+
+/pickett_shared/software/gatk-4.2.6.1/gatk \
+	VariantFiltration \
+	-R solenopsis_invicta_genome.fa.gz  \
+	-V solenopsis_combined.vcf \
+	-O solenopsis_combined.GATKfilters.vcf \
+	--filter-name "QD_filter" --filter-expression "QD < 2.0" \
+	--filter-name "FS_filter" --filter-expression "FS > 60.0" \
+	--filter-name "MQ_filter" --filter-expression "MQ < 40.0" \
+	--filter-name "SOR_filter" --filter-expression "SOR > 4.0" \
+	--filter-name "MQRankSum" --filter-expression "MQRankSum < -12.5" \
+	--filter-name "ReadPosRankSum" --filter-expression "ReadPosRankSum < -8.0"
+```
+
+Then, the next step is visualizing Variants using Integrative Genome Viewer (IGV) at https://igv.org/.
+
+We need the following files to run IGV analysis. Example for analysis the SRR6922141:
+
+solenopsis_invicta_genome
+solenopsis_invicta_genome.fa.fai
+SRR6922141_sorted.RG.bam
+SRR6922141_sorted.RG.bam.bai
+
+Then, we need to provide the line and position for the SNPs and for Indels that you want to see in IGV. In this case, I provide the following information to analyse SRR6922141 (as an example):
+
+SNP selected: NC_052664.1; Position: 479546
+Indel selected: NW_024105389.1; Position: 1765
+
+
+
+ 
