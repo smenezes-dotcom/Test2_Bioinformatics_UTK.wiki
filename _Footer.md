@@ -96,3 +96,17 @@ spack load bwa
 bwa index solenopsis_invicta_genome.fa.gz
 ```
 The output of the bwa analysis is a .SAM file, then samtools was used to convert it to a .BAM file
+
+We used this following commands to perform these steps:
+
+YOUR_READ_SET=SRR6922141 SRR6922185 SRR6922187 SRR6922236
+```
+for file in SRR6922141 SRR6922185 SRR6922187 SRR6922236
+do
+
+bwa mem -t 3 \
+solenopsis_invicta_genome.fa.gz \
+${file}_1-trimmed.fastq \
+| samtools sort -@ 3 -m 4G -o ${file}_sorted.bam
+done
+```
