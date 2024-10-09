@@ -213,6 +213,24 @@ I did this for each file and I used the results in .stats.txt files to find the 
 nano SRR6922141.vcf.stats.txt
 ```
 
+I also create the gvcf file using the following command:
+```
+
+/pickett_shared/software/gatk-4.2.6.1/gatk \
+	--java-options "-Xmx4G" \
+	HaplotypeCaller \
+	-R solenopsis_invicta_genome.fa.gz \
+	-I SRR6922141_sorted.RG.bam \
+	-O SRR6922141.g.vcf \
+	-ERC GVCF
+```
+I used this command for run each sample separately.
+
+To see the results from g.vcf files:
+
+```
+bcftools stats SRR6922141.g.vcf > SRR6922141.g.vcf.stats.txt
+``
 
 
 
