@@ -230,8 +230,13 @@ To see the results from g.vcf files:
 
 ```
 bcftools stats SRR6922141.g.vcf > SRR6922141.g.vcf.stats.txt
-``
+```
 
+Now I create a new directory to combine and recall SNPs across the whole group of samples:
+```
+mkdir 5_GATK_combined
+cd 5_GATK_combined
+```
 
 
 
