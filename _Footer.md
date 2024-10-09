@@ -95,3 +95,4 @@ To BWA analysis:
 spack load bwa
 bwa index solenopsis_invicta_genome.fa.gz
 ```
+The output of the bwa analysis is a .SAM file, then samtools was used to convert it to a .BAM file
