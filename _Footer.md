@@ -72,3 +72,18 @@ To download the reference genome:
 ```
 /pickett_sphinx/teaching/EPP622_2024/raw_data/genome
 ```
+
+To index the reference genome:
+```
+mkdir solenopsis_genome_index
+cd solenopsis_genome_index
+ln -s ../../../../raw_data/genome/solenopsis_invicta_genome.fa.gz* .
+```
+
+To link this directory to the file with the trimmed sequences:
+
+For example, for the file SRR6922141:
+```
+cd ../
+ln -s ../2_skewer/SRR6922141-trimmed.fastq .
+```
