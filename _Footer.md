@@ -55,6 +55,8 @@ for f in *fastq
 
 After trimmed, the quality of the files "-trimmed.fastq" were evaluated using fastqc:
 
+For example, for the file SRR6922141:
+
 ```
 spack load fastqc
 fastqc SRR6922141_1-trimmed.fastq
