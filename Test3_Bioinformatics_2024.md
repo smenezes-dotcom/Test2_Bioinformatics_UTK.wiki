@@ -65,3 +65,11 @@ conda activate bbmap
 stats.sh in=assembly.fasta > assembly_results_stats
 ```
 
+Then, to run the compleasm analysis I create a new directory:
+
+```
+cd ..
+mkdir 2_compleasm
+cd 2_compleasm
+```
+
