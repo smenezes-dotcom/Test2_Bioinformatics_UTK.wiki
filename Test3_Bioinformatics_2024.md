@@ -21,3 +21,9 @@ I used the following command to symbolic link to assemble the reads from the gen
 ln -s /lustre/isaac/proj/UTK0318/test3/raw_data/citrus/microcitrus_australasica_nanopore.4.fastq
 ```
 
+Then, I used this command to install the Flye program which will be used to do the Assembly:
+
+```
+conda create -n flye bioconda::flye
+```
+
