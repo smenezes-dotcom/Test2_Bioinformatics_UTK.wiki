@@ -79,4 +79,28 @@ The symbollic link link to my flye fasta file is:
 ln -s ../1_flye/assembly.fasta
 ```
 
+I used the following script to run compleasm:
+
+```
+#!/bin/bash
+#SBATCH -J compleasm
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=10
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=smenezes@utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate compleasm
+compleasm download embryophyta
+compleasm \
+                run \
+                -a assembly.fasta \
+                -o assembly_results_compleasm \
+                -t 10 \
+                -l embryophyta
+```
 
