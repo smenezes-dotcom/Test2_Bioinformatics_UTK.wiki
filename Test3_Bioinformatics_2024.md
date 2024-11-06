@@ -46,6 +46,6 @@ The next step was to use the following script to run flye:
 eval "$(conda shell.bash hook)"
 conda activate flye
 
-flye --nano-raw <reads.fastq> --genome-size 331m --out-dir <output_directory> --threads <num_threads>
-
+flye --nano-raw microcitrus_australasica_nanopore.4.fastq --genome-size 331m --out-dir /lustre/isaac/proj/UTK0318/test3/analysis/smenezes/1_flye
+ --threads 48
 ```
