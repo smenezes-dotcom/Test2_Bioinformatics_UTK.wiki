@@ -25,5 +25,6 @@ Then, I used this command to install the Flye program which will be used to do t
 
 ```
 conda create -n flye bioconda::flye
+conda activate flye
 ```
 
