@@ -103,4 +103,9 @@ compleasm \
                 -t 10 \
                 -l embryophyta
 ```
+To save this script I used the following command in nano:
+
+```
+nano compleasm.qsh
+```
 
