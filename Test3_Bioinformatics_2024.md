@@ -28,3 +28,24 @@ conda create -n flye bioconda::flye
 conda activate flye
 ```
 
+The next step was to use the following script to run flye:
+
+```
+#!/bin/bash
+#SBATCH -J flye
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 03:00:00
+#SBATCH --mem=192G
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=smenezes@utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate flye
+
+flye --nano-raw <reads.fastq> --genome-size 331m --out-dir <output_directory> --threads <num_threads>
+
+```
