@@ -15,3 +15,9 @@ mkdir 1_flye
 cd 1_flye
 ```
 
+I used the following command to symbolic link to assemble the reads from the genome:
+
+```
+ln -s /lustre/isaac/proj/UTK0318/test3/raw_data/citrus/microcitrus_australasica_nanopore.4.fastq
+```
+
