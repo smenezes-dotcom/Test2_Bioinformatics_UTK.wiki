@@ -73,3 +73,10 @@ mkdir 2_compleasm
 cd 2_compleasm
 ```
 
+The symbollic link link to my flye fasta file is:
+
+```
+ln -s ../1_flye/assembly.fasta
+```
+
+
