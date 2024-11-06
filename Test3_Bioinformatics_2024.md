@@ -57,3 +57,11 @@ nano flye.qsh
 sbatch
 sbatch flye.qsh
 ```
+
+Then I performed the statistical analysis using BBMap and BUSCO:
+
+```
+conda activate bbmap
+stats.sh in=assembly.fasta > assembly_results_stats
+```
+
