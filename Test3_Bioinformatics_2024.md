@@ -49,3 +49,11 @@ conda activate flye
 flye --nano-raw microcitrus_australasica_nanopore.4.fastq --genome-size 331m --out-dir /lustre/isaac/proj/UTK0318/test3/analysis/smenezes/1_flye
  --threads 48
 ```
+
+Then, I used nano for create and save the command to run flye using the following commands:
+
+```
+nano flye.qsh
+sbatch
+sbatch flye.qsh
+```
